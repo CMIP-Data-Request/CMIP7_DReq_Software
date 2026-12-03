@@ -93,10 +93,10 @@ el.replaceWith(d);
         for rec in base[&#39;Opportunity&#39;].records.values():
 
             # Get names of Variable Groups linked from this Opportunity
-            vg_names = [base[&#39;Variable Group&#39;].records[link.record_id].name 
+            vg_names = [base[&#39;Variable Group&#39;].records[link.record_id].name
                         for link in rec.variable_groups]
             # Get names of Experiment Groups linked from this Opportunity
-            eg_names = [base[&#39;Experiment Group&#39;].records[link.record_id].name 
+            eg_names = [base[&#39;Experiment Group&#39;].records[link.record_id].name
                         for link in rec.experiment_groups]
 
             info = {
@@ -110,21 +110,21 @@ el.replaceWith(d);
             }
 
             # Add additional info present in the Harmonised DR
-            themes = [base[&#39;Data Request Themes&#39;].records[link.record_id].name 
+            themes = [base[&#39;Data Request Themes&#39;].records[link.record_id].name
                       for link in rec.themes]
             info.update({
                 &#39;Opportunity ID&#39;: int(rec.opportunity_id),
                 &#39;Themes&#39;: themes,
             })
             if hasattr(rec, &#39;mips___high_priority&#39;):
-                mip_names = [base[&#39;MIPs&#39;].records[link.record_id].mip_short_name 
-                                  for link in rec.mips___high_priority]
+                mip_names = [base[&#39;MIPs&#39;].records[link.record_id].mip_short_name
+                             for link in rec.mips___high_priority]
                 info.update({
                     &#39;MIPs - high priority&#39;: mip_names,
                 })
             if hasattr(rec, &#39;mips___lower_priority&#39;):
-                mip_names = [base[&#39;MIPs&#39;].records[link.record_id].mip_short_name 
-                                   for link in rec.mips___lower_priority]
+                mip_names = [base[&#39;MIPs&#39;].records[link.record_id].mip_short_name
+                             for link in rec.mips___lower_priority]
                 info.update({
                     &#39;MIPs - lower priority&#39;: mip_names,
                 })
@@ -144,10 +144,10 @@ el.replaceWith(d);
         for rec in base[&#39;Experiment Group&#39;].records.values():
 
             # Get names of experiments belonging to this experiment group
-            expt_names = [base[&#39;Experiments&#39;].records[link.record_id].experiment 
-                     for link in rec.experiments]
+            expt_names = [base[&#39;Experiments&#39;].records[link.record_id].experiment
+                          for link in rec.experiments]
             assert len(expt_names) == len(set(expt_names))
-            
+
             title = rec.title if hasattr(rec, &#39;title&#39;) else &#39;&#39;
             info = {
                 &#39;Name&#39;: rec.name,
@@ -174,7 +174,7 @@ el.replaceWith(d);
 
             # Get names of variables belong to this variable group
             var_names = [base[&#39;Variables&#39;].records[link.record_id].cmip7_compound_name
-                     for link in rec.variables]
+                         for link in rec.variables]
             assert len(var_names) == len(set(var_names))
 
             # Get priority level of this variable group
@@ -198,20 +198,20 @@ el.replaceWith(d);
 
             # Add additional info present in the Harmonised DR
             if hasattr(rec, &#39;theme&#39;):
-                themes = [base[&#39;Data Request Themes&#39;].records[link.record_id].name 
-                        for link in rec.theme]
+                themes = [base[&#39;Data Request Themes&#39;].records[link.record_id].name
+                          for link in rec.theme]
                 info.update({
                     &#39;Themes&#39;: themes,
                 })
             if hasattr(rec, &#39;mip_ownership&#39;):
-                mip_names = [base[&#39;MIPs&#39;].records[link.record_id].mip_short_name 
-                                  for link in rec.mip_ownership]
+                mip_names = [base[&#39;MIPs&#39;].records[link.record_id].mip_short_name
+                             for link in rec.mip_ownership]
                 info.update({
                     &#39;MIP ownership&#39;: mip_names,
                 })
             if hasattr(rec, &#39;of_interest_to_mips&#39;):
-                mip_names = [base[&#39;MIPs&#39;].records[link.record_id].mip_short_name 
-                                   for link in rec.of_interest_to_mips]
+                mip_names = [base[&#39;MIPs&#39;].records[link.record_id].mip_short_name
+                             for link in rec.of_interest_to_mips]
                 info.update({
                     &#39;Of interest to MIPs&#39;: mip_names,
                 })
@@ -259,7 +259,7 @@ el.replaceWith(d);
         description=&#39;Write yaml files with content from Harmonised Data Request&#39;
     )
 
-    parser.add_argument(&#39;dreq_version&#39;, choices=dc.get_versions(), 
+    parser.add_argument(&#39;dreq_version&#39;, choices=dc.get_versions(),
                         help=&#34;version of Harmonised CMIP7 Data Request content&#34;)
 
     parser.add_argument(&#39;-op&#39;, &#39;--opportunity&#39;, action=&#39;store_true&#39;, default=False,

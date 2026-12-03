@@ -56,7 +56,7 @@ el.replaceWith(d);
 <pre><code class="python">def main():
     args = parse_args()
 
-    filepath = Path( args.input )
+    filepath = Path(args.input)
     var_name_key = &#39;Compound Name&#39;
     if filepath.suffix == &#39;.json&#39;:
         with open(filepath, &#39;r&#39;) as f:
@@ -67,7 +67,7 @@ el.replaceWith(d);
             vars = {}
             columns = next(reader)
             for row in reader:
-                var_info = {col:val for col,val in zip(columns, row)}
+                var_info = {col: val for col, val in zip(columns, row)}
                 var_name = var_info[var_name_key]
                 del var_info[var_name_key]
                 vars[var_name] = var_info
@@ -160,7 +160,7 @@ el.replaceWith(d);
 
     # Optional arguments
     parser.add_argument(&#39;-v&#39;, &#39;--validate&#39;, type=str, default=&#39;latest&#39;,
-                        help=&#39;DR version against which to validate, examples: &#34;latest&#34;, &#34;v1.2.2.5&#34;&#39;)   
+                        help=&#39;DR version against which to validate, examples: &#34;latest&#34;, &#34;v1.2.2.5&#34;&#39;)
 
     return parser.parse_args()</code></pre>
 </details>

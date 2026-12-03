@@ -120,14 +120,14 @@ el.replaceWith(d);
 
     # Use the Opportunity pydantic model to validate that the user-specified Opportunity (from yaml file)
     # has the basic correct fields.
-    opp = {format_attribute_name(k):v for k,v in opp.items()}
+    opp = {format_attribute_name(k): v for k, v in opp.items()}
     opp = Opportunity(**opp)
 
     # Check that the Opportunity&#39;s lists of Variable Groups and Experiment Groups either:
     #   1. already exist in the DR, or
     #   2. are defined as new by a template in the appropriate folder.
     new_eg_names = [eg_name for eg_name in opp.experiment_groups if eg_name not in dreq_expt_group_names]
-    new_vg_names  = [vg_name for vg_name in opp.variable_groups   if vg_name not in dreq_var_group_names]
+    new_vg_names = [vg_name for vg_name in opp.variable_groups if vg_name not in dreq_var_group_names]
     # TODO: rename variables in this code more accurately, for better code readability.
     # The &#34;new&#34; EG,VG group names here might be new, but also could be already-existing Unharmonised groups.
 
@@ -139,7 +139,7 @@ el.replaceWith(d);
         with open(eg_input_file, &#39;r&#39;) as f:
             info = yaml.safe_load(f)
             print(f&#39;Loaded {eg_input_file.name} from {eg_dir.name}/&#39;)
-        info = {format_attribute_name(k):v for k,v in info.items()}
+        info = {format_attribute_name(k): v for k, v in info.items()}
         assert eg_name not in new_expt_groups, f&#39;duplicate new experiment group: {eg_name}&#39;
         new_expt_groups[eg_name] = ExperimentGroup(**info)
     del new_eg_names
@@ -152,7 +152,7 @@ el.replaceWith(d);
         with open(vg_input_file, &#39;r&#39;) as f:
             info = yaml.safe_load(f)
             print(f&#39;Loaded {vg_input_file.name} from {vg_dir.name}/&#39;)
-        info = {format_attribute_name(k):v for k,v in info.items()}
+        info = {format_attribute_name(k): v for k, v in info.items()}
         assert vg_name not in new_var_groups, f&#39;duplicate new variable group: {vg_name}&#39;
         new_var_groups[vg_name] = VariableGroup(**info)
     del new_vg_names
@@ -212,9 +212,9 @@ el.replaceWith(d);
             &#39;Provenance&#39;: f&#39;Validated Opportunity from input file {input_file}&#39;,
             &#39;Data Request version used for validation&#39;: dreq_version,
         }),
-        &#39;Opportunity&#39; : OrderedDict(opp),
-        &#39;Experiment Group&#39;: OrderedDict({name: OrderedDict(info) for name,info in new_expt_groups.items()}),
-        &#39;Variable Group&#39;: OrderedDict({name: OrderedDict(info) for name,info in new_var_groups.items()})
+        &#39;Opportunity&#39;: OrderedDict(opp),
+        &#39;Experiment Group&#39;: OrderedDict({name: OrderedDict(info) for name, info in new_expt_groups.items()}),
+        &#39;Variable Group&#39;: OrderedDict({name: OrderedDict(info) for name, info in new_var_groups.items()})
     })
     with open(output_file, &#39;w&#39;) as f:
         json.dump(out, f, indent=4)
@@ -238,12 +238,12 @@ el.replaceWith(d);
         formatter_class=argparse.RawTextHelpFormatter,
         description=dedent(&#39;&#39;&#39;
         Perform technical validation of an Unharmonised Data Request Opportunity.
-        
+
         This tool allows MIPs to validate the technical correctness of an Opportunity and its
         associated Experiment and Variable Groups prior to submitting a pull request for the
         new Opportunity in the Unharmonised Data Request github repository.
         &#39;&#39;&#39;)
-        )
+    )
 
     # Mandatory arguments
     parser.add_argument(&#39;input_file&#39;, type=str,

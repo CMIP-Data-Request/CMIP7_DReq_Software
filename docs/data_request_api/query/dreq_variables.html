@@ -69,7 +69,7 @@ el.replaceWith(d);
                     del var_info[attr]
         # Set attribute order based on input list order
         for var_name, var_info in vars.items():
-            vars[var_name] = OrderedDict({attr:var_info[attr] for attr in keep_attrs})
+            vars[var_name] = OrderedDict({attr: var_info[attr] for attr in keep_attrs})
         # List of attributes is no longer needed
         del filters[KEEP_ATTRIBUTES_KEY]
 
